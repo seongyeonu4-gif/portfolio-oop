@@ -271,7 +271,32 @@
     border: 1px solid #e8e8e8;
     background: white;
 }
+.semester-section {
+    margin-top: 40px;
+}
 
+.semester-card {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #e8e8e8;
+    background: white;
+}
+
+.semester-card h4 {
+    margin-top: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.semester-card ul {
+    padding-left: 20px;
+}
+
+.semester-card li {
+    margin-bottom: 10px;
+    color: #555;
+}
+    
 .credit-card h3 {
     font-size: 14px;
     color: #888;
@@ -476,6 +501,10 @@ As I continue studying, exploring new ideas, and taking on different projects, I
   <div class="category-section">
        <h3>Credits by Category</h3>
       <div id="category-credits"></div>
+ <div class="semester-section">
+  <h3>Courses by Semester</h3>
+  <div id="semester-courses"></div>
+</div>   
 </div>
     
 </section>  
@@ -593,6 +622,9 @@ fetch("academic_data.json")
     const categoryContainer =
   document.getElementById("category-credits");
 
+const semesterContainer =
+  document.getElementById("semester-courses");
+
 for (const [category, credits] of Object.entries(data.credits_by_category)) {
   const item = document.createElement("p");
 
@@ -602,6 +634,32 @@ for (const [category, credits] of Object.entries(data.credits_by_category)) {
 }
   })
   .catch(error => console.error(error));
+  for (const [semester, courses] of Object.entries(data.courses_by_semester)) {
+  const semesterDiv = document.createElement("div");
+  semesterDiv.className = "semester-card";
+
+  const title = document.createElement("h4");
+  title.textContent = semester;
+  semesterDiv.appendChild(title);
+
+  const courseList = document.createElement("ul");
+
+  for (const course of courses) {
+    const item = document.createElement("li");
+
+    const statusText =
+      course.status === "completed" ? "이수 완료" : "수강 중";
+
+    item.textContent =
+      `${course.name} · ${course.credits}학점 · ${statusText}`;
+
+    courseList.appendChild(item);
+  }
+
+  semesterDiv.appendChild(courseList);
+  semesterContainer.appendChild(semesterDiv);
+}
+  
 </script>
 </body>
   
