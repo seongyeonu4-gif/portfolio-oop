@@ -197,7 +197,7 @@ class CreditManager:
     "name": course.name,
     "credits": course.credits,
     "category": course.category,
-    "status": course.status
+    "status": course.status,
     "track": course.track
 })
 
