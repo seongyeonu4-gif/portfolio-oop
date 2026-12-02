@@ -3,7 +3,6 @@ print("Portfolio Management System")
 
 class Project:
     def __init__(self, title, year, description, link, tags):
-
         if not title:
             raise ValueError("Project title cannot be empty.")
 
@@ -18,6 +17,7 @@ class Project:
         self.description = description
         self.link = link
         self.tags = tags
+
     def to_dict(self):
         return {
             "title": self.title,
