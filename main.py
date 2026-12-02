@@ -42,7 +42,7 @@ class ProjectManager:
     def add_project(self, project):
         self.projects.append(project)
 
-  manager = ProjectManager()
+manager = ProjectManager()
 
 manager.add_project(project1)
 manager.add_project(project2)
