@@ -183,10 +183,11 @@ class CreditManager:
 
             for course in semester.courses:
                 result[semester.name].append({
-                    "name": course.name,
-                    "credits": course.credits,
-                    "category": course.category
-                })
+    "name": course.name,
+    "credits": course.credits,
+    "category": course.category,
+    "status": course.status
+})
 
         return result    
         total = 0
