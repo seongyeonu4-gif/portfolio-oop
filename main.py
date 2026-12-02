@@ -178,7 +178,7 @@ class CreditManager:
         return credits
         
     def get_credits_by_track(self):
-    credits = {"BLS": 0, "BA": 0}
+        credits = {"BLS": 0, "BA": 0}
 
     for semester in self.semesters:
         for course in semester.courses:
