@@ -18,13 +18,13 @@ class Project:
         self.description = description
         self.link = link
         self.tags = tags
-def to_dict(self):
-    return {
-        "title": self.title,
-        "year": self.year,
-        "description": self.description,
-        "link": self.link,
-        "tags": self.tags
+    def to_dict(self):
+        return {
+            "title": self.title,
+            "year": self.year,
+            "description": self.description,
+            "link": self.link,
+            "tags": self.tags
         }
       
 # 프로젝트 객체 만들
