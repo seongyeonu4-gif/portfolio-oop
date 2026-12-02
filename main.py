@@ -257,6 +257,20 @@ def create_academic_data():
 
 manager = create_academic_data()
 
+import json
+
+academic_data = {
+    "total_credits": manager.get_total_credits(),
+    "credits_by_category": manager.get_credits_by_category(),
+    "courses_by_semester": manager.get_courses_by_semester()
+}
+
+with open("academic_data.json", "w", encoding="utf-8") as file:
+    json.dump(academic_data, file, ensure_ascii=False, indent=4)
+
+print("Academic data saved!")
+
+
 print("취득 학점:", manager.get_total_credits())
 
 print("영역별 취득 학점:")
