@@ -184,8 +184,9 @@ class CreditManager:
         for course in semester.courses:
             if course.status == "completed" and course.track in credits:
                 credits[course.track] += course.credits
-
+                
     return credits
+    
     def get_courses_by_semester(self):
         result = {}
 
