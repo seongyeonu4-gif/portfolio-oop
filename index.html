@@ -501,6 +501,12 @@ As I continue studying, exploring new ideas, and taking on different projects, I
   <div class="category-section">
        <h3>Credits by Category</h3>
       <div id="category-credits"></div>
+    <div class="track-section">
+  <h3>트랙별 이수 학점</h3>
+  <p>BLS: <span id="bls-credits">0</span> / 18학점</p>
+  <p>BA: <span id="ba-credits">0</span> / 18학점</p>
+</div>
+    
  <div class="semester-section">
   <h3>Courses by Semester</h3>
   <div id="semester-courses"></div>
@@ -618,6 +624,12 @@ fetch("academic_data.json")
 
     document.getElementById("remaining-credits").textContent =
       126 - data.total_credits;
+    
+    document.getElementById("bls-credits").textContent =
+  data.credits_by_track.BLS;
+
+document.getElementById("ba-credits").textContent =
+  data.credits_by_track.BA;
     
     const categoryContainer =
   document.getElementById("category-credits");
