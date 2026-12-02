@@ -462,12 +462,12 @@ As I continue studying, exploring new ideas, and taking on different projects, I
 
     <div class="credit-card">
         <h3>Total Credits</h3>
-        <p>68 / 126</p>
+        <p id="total-credits">47 / 126</p>
     </div>
 
     <div class="credit-card">
         <h3>Remaining Credits</h3>
-        <p>58</p>
+        <p id="remaining-credits">79</p>
     </div>
 
 </div>
@@ -568,6 +568,23 @@ async function loadProjects() {
 }
 
 loadProjects();
+
+  
+fetch("academic_data.json")
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("Academic data could not be loaded.");
+    }
+    return response.json();
+  })
+  .then(data => {
+    document.getElementById("total-credits").textContent =
+      `${data.total_credits} / 126`;
+
+    document.getElementById("remaining-credits").textContent =
+      126 - data.total_credits;
+  })
+  .catch(error => console.error(error));
 </script>
 </body>
   
