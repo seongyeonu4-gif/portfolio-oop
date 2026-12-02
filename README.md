@@ -73,7 +73,16 @@ Python에서 관리한 정보를 웹사이트에 전달하기 위해 JSON 파일
 
 ## 6. 테스트 및 실행 결과
 ### 6.1 정상 동작 테스트 
+<img width="455" height="401" alt="image" src="https://github.com/user-attachments/assets/e2c7e81b-52b7-4511-a09c-ba263a67394f" />
 
+(아무것도 검색하지 않았을 땐 두 개의 프로젝트가 뜬다)
+
+<img width="469" height="359" alt="image" src="https://github.com/user-attachments/assets/de9c93b1-212b-460e-9a33-c24c338432a4" />
+('emotion'이라는 키워드를 입력했을때) 
+<img width="471" height="351" alt="image" src="https://github.com/user-attachments/assets/182f172b-c88d-465a-8efc-cbcfeb12b252" />
+('AI'라는 태그 키워드를 달았을때) 
+
+이 두 경우 모두 APPLES_SERchers 프로젝트 하나만 표시하는 걸 볼 수 있다. 
 실제 수강 내역을 입력해 학점 계산이 올바르게 되는지 확인했다.
 
 <입력 및 확인 조건>
