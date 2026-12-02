@@ -1,3 +1,4 @@
+import json
 print("Portfolio Management System")
 
 class Project:
@@ -17,6 +18,14 @@ class Project:
         self.description = description
         self.link = link
         self.tags = tags
+def to_dict(self):
+    return {
+        "title": self.title,
+        "year": self.year,
+        "description": self.description,
+        "link": self.link,
+        "tags": self.tags
+        }
       
 # 프로젝트 객체 만들
 project1 = Project(
@@ -41,6 +50,11 @@ class ProjectManager:
 
     def add_project(self, project):
         self.projects.append(project)
+    def save_to_json(self, filename):
+        data = [project.to_dict() for project in self.projects]
+
+        with open(filename, "w", encoding="utf-8") as file:
+            json.dump(data, file, ensure_ascii=False, indent=4)
 
 manager = ProjectManager()
 
@@ -96,3 +110,6 @@ results = project_filter.filter_projects(
 # 검색 결과 출력
 for project in results:
     print(project.title)
+
+
+manager.save_to_json("projects.json")
