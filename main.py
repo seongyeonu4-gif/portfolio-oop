@@ -118,12 +118,13 @@ manager.save_to_json("projects.json")
 
 #--------------------academic 구현--------------------
 class Course:
-    def __init__(self, name, credits, category, semester, status="completed"):
+    def __init__(self, name, credits, category, semester, status="completed", track=None):
         self.name = name
         self.credits = credits
         self.category = category
         self.semester = semester
         self.status = status
+        self.track = track
 
 class Semester:
     def __init__(self, name):
@@ -175,6 +176,16 @@ class CreditManager:
                     credits[course.category] += course.credits
 
         return credits
+        
+    def get_credits_by_track(self):
+    credits = {"BLS": 0, "BA": 0}
+
+    for semester in self.semesters:
+        for course in semester.courses:
+            if course.status == "completed" and course.track in credits:
+                credits[course.track] += course.credits
+
+    return credits
     def get_courses_by_semester(self):
         result = {}
 
@@ -187,6 +198,7 @@ class CreditManager:
     "credits": course.credits,
     "category": course.category,
     "status": course.status
+    "track": course.track
 })
 
         return result    
@@ -205,7 +217,7 @@ def create_academic_data():
     # 2025-1
     semester1 = Semester("2025-1")
 
-    semester1.add_course(Course("영어학개론(1)", 3, "1전공", "2025-1"))
+    semester1.add_course(Course("영어학개론(1)", 3, "1전공", "2025-1", , track="BA"))
     semester1.add_course(Course("Critical Writing (General 1)", 2, "1전공", "2025-1"))
     semester1.add_course(Course("4차산업혁명과인성", 2, "교양", "2025-1"))
     semester1.add_course(Course("신입생세미나(ELLT)", 1, "교양", "2025-1"))
@@ -220,16 +232,14 @@ def create_academic_data():
 
     semester2.add_course(Course("Critical Writing (General 2)", 2, "1전공", "2025-2"))
     semester2.add_course(Course("Interacting in Spoken English (2)", 2, "1전공", "2025-2"))
-    semester2.add_course(Course("언어공학개론", 3, "1전공", "2025-2"))
-    semester2.add_course(Course("미네르바인문(2) 읽기와토의·토론", 3, "교양", "2025-2"))
-    semester2.add_course(Course("교양러시아어2", 3, "교양", "2025-2"))
+    semester2.add_course(Course("언어공학개론", 3, "1전공", "2025-2", 	track="BLS")
 
     manager.add_semester(semester2)
 
     # 2026-1
     semester3 = Semester("2026-1")
 
-    semester3.add_course(Course("고급영어문법", 3, "1전공", "2026-1"))
+    semester3.add_course(Course("고급영어문법", 3, "1전공", "2026-1", 	track="BA"))
     semester3.add_course(Course("Interacting in Spoken English (1)", 2, "1전공", "2026-1"))
     semester3.add_course(Course("데이터리터러시", 3, "교양", "2026-1"))
     semester3.add_course(Course("영화속의첨단과학", 2, "교양", "2026-1"))
@@ -245,7 +255,7 @@ def create_academic_data():
     semester4.add_course(Course("마이크로프로세서및실습", 3, "이중전공", "2026-2", "in_progress"))
     semester4.add_course(Course("기계학습", 3, "이중전공", "2026-2", "in_progress"))
     semester4.add_course(Course("객체지향프로그래밍", 3, "이중전공", "2026-2", "in_progress"))
-    semester4.add_course(Course("영어데이터분석", 3, "1전공", "2026-2", "in_progress"))
+    semester4.add_course(Course("영어데이터분석", 3, "1전공", "2026-2", "in_progress", 	track="BLS"))
     semester4.add_course(Course("체육(필라테스)", 1, "교양", "2026-2", "in_progress"))
     semester4.add_course(Course("생활러시아어", 2, "교양", "2026-2", "in_progress"))
     semester4.add_course(Course("글로벌커뮤니케이션과영어", 3, "기초", "2026-2", "in_progress"))
@@ -263,6 +273,7 @@ import json
 academic_data = {
     "total_credits": manager.get_total_credits(),
     "credits_by_category": manager.get_credits_by_category(),
+    "credits_by_track": manager.get_credits_by_track(),
     "courses_by_semester": manager.get_courses_by_semester()
 }
 
