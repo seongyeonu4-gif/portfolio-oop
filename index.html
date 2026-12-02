@@ -472,6 +472,12 @@ As I continue studying, exploring new ideas, and taking on different projects, I
 
 </div>
     </div>
+
+  <div class="category-section">
+       <h3>Credits by Category</h3>
+      <div id="category-credits"></div>
+</div>
+    
 </section>  
 
     </main>
@@ -583,6 +589,17 @@ fetch("academic_data.json")
 
     document.getElementById("remaining-credits").textContent =
       126 - data.total_credits;
+    
+    const categoryContainer =
+  document.getElementById("category-credits");
+
+for (const [category, credits] of Object.entries(data.credits_by_category)) {
+  const item = document.createElement("p");
+
+  item.textContent = `${category}: ${credits}학점`;
+
+  categoryContainer.appendChild(item);
+}
   })
   .catch(error => console.error(error));
 </script>
