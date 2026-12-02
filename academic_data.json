@@ -11,138 +11,164 @@
             {
                 "name": "영어학개론(1)",
                 "credits": 3,
-                "category": "1전공"
+                "category": "1전공",
+                "status": "completed"
             },
             {
                 "name": "Critical Writing (General 1)",
                 "credits": 2,
-                "category": "1전공"
+                "category": "1전공",
+                "status": "completed"
             },
             {
                 "name": "4차산업혁명과인성",
                 "credits": 2,
-                "category": "교양"
+                "category": "교양",
+                "status": "completed"
             },
             {
                 "name": "신입생세미나(ELLT)",
                 "credits": 1,
-                "category": "교양"
+                "category": "교양",
+                "status": "completed"
             },
             {
                 "name": "미네르바인문(1) 읽기와쓰기",
                 "credits": 3,
-                "category": "교양"
+                "category": "교양",
+                "status": "completed"
             },
             {
                 "name": "교양러시아어1",
                 "credits": 3,
-                "category": "교양"
+                "category": "교양",
+                "status": "completed"
             },
             {
                 "name": "컴퓨팅사고",
                 "credits": 3,
-                "category": "교양"
+                "category": "교양",
+                "status": "completed"
             }
         ],
         "2025-2": [
             {
                 "name": "Critical Writing (General 2)",
                 "credits": 2,
-                "category": "1전공"
+                "category": "1전공",
+                "status": "completed"
             },
             {
                 "name": "Interacting in Spoken English (2)",
                 "credits": 2,
-                "category": "1전공"
+                "category": "1전공",
+                "status": "completed"
             },
             {
                 "name": "언어공학개론",
                 "credits": 3,
-                "category": "1전공"
+                "category": "1전공",
+                "status": "completed"
             },
             {
                 "name": "미네르바인문(2) 읽기와토의·토론",
                 "credits": 3,
-                "category": "교양"
+                "category": "교양",
+                "status": "completed"
             },
             {
                 "name": "교양러시아어2",
                 "credits": 3,
-                "category": "교양"
+                "category": "교양",
+                "status": "completed"
             }
         ],
         "2026-1": [
             {
                 "name": "고급영어문법",
                 "credits": 3,
-                "category": "1전공"
+                "category": "1전공",
+                "status": "completed"
             },
             {
                 "name": "Interacting in Spoken English (1)",
                 "credits": 2,
-                "category": "1전공"
+                "category": "1전공",
+                "status": "completed"
             },
             {
                 "name": "데이터리터러시",
                 "credits": 3,
-                "category": "교양"
+                "category": "교양",
+                "status": "completed"
             },
             {
                 "name": "영화속의첨단과학",
                 "credits": 2,
-                "category": "교양"
+                "category": "교양",
+                "status": "completed"
             },
             {
                 "name": "HUFS Career Design",
                 "credits": 1,
-                "category": "교양"
+                "category": "교양",
+                "status": "completed"
             },
             {
                 "name": "컴퓨터수학",
                 "credits": 3,
-                "category": "자선"
+                "category": "자선",
+                "status": "completed"
             },
             {
                 "name": "영어학과 AI의 이해",
                 "credits": 3,
-                "category": "기초"
+                "category": "기초",
+                "status": "completed"
             }
         ],
         "2026-2": [
             {
                 "name": "마이크로프로세서및실습",
                 "credits": 3,
-                "category": "이중전공"
+                "category": "이중전공",
+                "status": "in_progress"
             },
             {
                 "name": "기계학습",
                 "credits": 3,
-                "category": "이중전공"
+                "category": "이중전공",
+                "status": "in_progress"
             },
             {
                 "name": "객체지향프로그래밍",
                 "credits": 3,
-                "category": "이중전공"
+                "category": "이중전공",
+                "status": "in_progress"
             },
             {
                 "name": "영어데이터분석",
                 "credits": 3,
-                "category": "1전공"
+                "category": "1전공",
+                "status": "in_progress"
             },
             {
                 "name": "체육(필라테스)",
                 "credits": 1,
-                "category": "교양"
+                "category": "교양",
+                "status": "in_progress"
             },
             {
                 "name": "생활러시아어",
                 "credits": 2,
-                "category": "교양"
+                "category": "교양",
+                "status": "in_progress"
             },
             {
                 "name": "글로벌커뮤니케이션과영어",
                 "credits": 3,
-                "category": "기초"
+                "category": "기초",
+                "status": "in_progress"
             }
         ]
     }
