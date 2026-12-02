@@ -232,7 +232,7 @@ def create_academic_data():
 
     semester2.add_course(Course("Critical Writing (General 2)", 2, "1전공", "2025-2"))
     semester2.add_course(Course("Interacting in Spoken English (2)", 2, "1전공", "2025-2"))
-    semester2.add_course(Course("언어공학개론", 3, "1전공", "2025-2", 	track="BLS")
+    semester2.add_course(Course("언어공학개론", 3, "1전공", "2025-2", 	track="BLS"))
 
     manager.add_semester(semester2)
 
