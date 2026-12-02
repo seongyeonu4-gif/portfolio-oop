@@ -203,13 +203,7 @@ class CreditManager:
 })
 
         return result    
-        total = 0
 
-        for semester in self.semesters:
-            for course in semester.courses:
-                total += course.credits
-
-        return total
 
 
 def create_academic_data():
@@ -234,7 +228,8 @@ def create_academic_data():
     semester2.add_course(Course("Critical Writing (General 2)", 2, "1전공", "2025-2"))
     semester2.add_course(Course("Interacting in Spoken English (2)", 2, "1전공", "2025-2"))
     semester2.add_course(Course("언어공학개론", 3, "1전공", "2025-2", 	track="BLS"))
-
+    semester2.add_course(Course("미네르바인문(2) 읽기와토의·토론", 3, "교양", "2025-2"))
+    semester2.add_course(Course("교양러시아어2", 3, "교양", "2025-2"))
     manager.add_semester(semester2)
 
     # 2026-1
