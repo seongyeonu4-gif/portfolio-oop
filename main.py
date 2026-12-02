@@ -180,10 +180,10 @@ class CreditManager:
     def get_credits_by_track(self):
         credits = {"BLS": 0, "BA": 0}
 
-    for semester in self.semesters:
-        for course in semester.courses:
-            if course.status == "completed" and course.track in credits:
-                credits[course.track] += course.credits
+        for semester in self.semesters:
+            for course in semester.courses:
+                if course.status == "completed" and course.track in credits:
+                    credits[course.track] += course.credits
                 
     return credits
     
