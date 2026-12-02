@@ -112,3 +112,52 @@ for project in results:
 
 
 manager.save_to_json("projects.json")
+
+
+
+
+#--------------------academic 구현--------------------
+class Course:
+    def __init__(self, name, credits, category, semester):
+        self.name = name
+        self.credits = credits
+        self.category = category
+        self.semester = semester
+
+class Semester:
+    def __init__(self, name):
+        self.name = name
+        self.courses = []
+
+    def add_course(self, course):
+        self.courses.append(course)
+
+class GraduationRequirement:
+    def __init__(self, category, required_credits):
+        self.category = category
+        self.required_credits = required_credits
+
+    def check_remaining(self, completed_credits):
+        return max(0, self.required_credits - completed_credits)
+
+
+class CreditManager:
+    def __init__(self):
+        self.semesters = []
+        self.requirements = []
+
+    def add_semester(self, semester):
+        self.semesters.append(semester)
+
+    def add_requirement(self, requirement):
+        self.requirements.append(requirement)
+
+    def get_total_credits(self):
+        total = 0
+
+        for semester in self.semesters:
+            for course in semester.courses:
+                total += course.credits
+
+        return total
+
