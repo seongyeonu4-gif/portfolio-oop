@@ -217,7 +217,7 @@ def create_academic_data():
     # 2025-1
     semester1 = Semester("2025-1")
 
-    semester1.add_course(Course("영어학개론(1)", 3, "1전공", "2025-1", , track="BA"))
+    semester1.add_course(Course("영어학개론(1)", 3, "1전공", "2025-1", track="BA"))
     semester1.add_course(Course("Critical Writing (General 1)", 2, "1전공", "2025-1"))
     semester1.add_course(Course("4차산업혁명과인성", 2, "교양", "2025-1"))
     semester1.add_course(Course("신입생세미나(ELLT)", 1, "교양", "2025-1"))
