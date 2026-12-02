@@ -55,13 +55,6 @@ class ProjectManager:
         with open(filename, "w", encoding="utf-8") as file:
             json.dump(data, file, ensure_ascii=False, indent=4)
 
-manager = ProjectManager()
-
-manager.add_project(project1)
-manager.add_project(project2)
-
-print(len(manager.projects))
-
 #-------------------Project Filter------------------------
 class ProjectFilter:
     def search(self, projects, keyword):
@@ -118,7 +111,21 @@ manager.save_to_json("projects.json")
 
 #--------------------academic 구현--------------------
 class Course:
-    def __init__(self, name, credits, category, semester, status="completed", track=None):
+    def __init__(self, name, credits, category, semester,
+                 status="completed", track=None):
+
+        if not name:
+            raise ValueError("Course name cannot be empty.")
+
+        if not isinstance(credits, int) or credits <= 0:
+            raise ValueError("Credits must be a positive integer.")
+
+        if status not in ["completed", "in_progress"]:
+            raise ValueError("Invalid course status.")
+
+        if track not in [None, "BLS", "BA"]:
+            raise ValueError("Invalid academic track.")
+
         self.name = name
         self.credits = credits
         self.category = category
@@ -186,6 +193,21 @@ class CreditManager:
                     credits[course.track] += course.credits
                 
         return credits
+        def get_graduation_status(self):
+        track_credits = self.get_credits_by_track()
+        result = {}
+
+        for requirement in self.requirements:
+            completed = track_credits.get(requirement.category, 0)
+
+            result[requirement.category] = {
+                "completed": completed,
+                "required": requirement.required_credits,
+                "remaining": requirement.check_remaining(completed),
+                "satisfied": completed >= requirement.required_credits
+            }
+
+        return result
     
     def get_courses_by_semester(self):
         result = {}
@@ -208,6 +230,8 @@ class CreditManager:
 
 def create_academic_data():
     manager = CreditManager()
+    manager.add_requirement(GraduationRequirement("BLS", 18))
+    manager.add_requirement(GraduationRequirement("BA", 18))
 
     # 2025-1
     semester1 = Semester("2025-1")
@@ -270,9 +294,9 @@ academic_data = {
     "total_credits": manager.get_total_credits(),
     "credits_by_category": manager.get_credits_by_category(),
     "credits_by_track": manager.get_credits_by_track(),
+    "graduation_status": manager.get_graduation_status(),
     "courses_by_semester": manager.get_courses_by_semester()
 }
-
 with open("academic_data.json", "w", encoding="utf-8") as file:
     json.dump(academic_data, file, ensure_ascii=False, indent=4)
 
@@ -286,6 +310,9 @@ print(manager.get_credits_by_category())
 
 print("학기별 과목:")
 print(manager.get_courses_by_semester())
+
+print("졸업 요건 확인:")
+print(manager.get_graduation_status())
 
 
 
