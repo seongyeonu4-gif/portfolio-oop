@@ -632,9 +632,8 @@ for (const [category, credits] of Object.entries(data.credits_by_category)) {
 
   categoryContainer.appendChild(item);
 }
-  })
-  .catch(error => console.error(error));
-  for (const [semester, courses] of Object.entries(data.courses_by_semester)) {
+
+      for (const [semester, courses] of Object.entries(data.courses_by_semester)) {
   const semesterDiv = document.createElement("div");
   semesterDiv.className = "semester-card";
 
@@ -659,6 +658,10 @@ for (const [category, credits] of Object.entries(data.credits_by_category)) {
   semesterDiv.appendChild(courseList);
   semesterContainer.appendChild(semesterDiv);
 }
+  })
+  .catch(error => console.error(error));
+  
+
   
 </script>
 </body>
