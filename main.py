@@ -193,7 +193,7 @@ class CreditManager:
                     credits[course.track] += course.credits
                 
         return credits
-        def get_graduation_status(self):
+    def get_graduation_status(self):
         track_credits = self.get_credits_by_track()
         result = {}
 
