@@ -17,7 +17,6 @@ class Project:
         self.description = description
         self.link = link
         self.tags = tags
-
     def to_dict(self):
         return {
             "title": self.title,
